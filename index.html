@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Kiểm Tra Từ Vựng Tiếng Anh</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 15px;
+            background-color: #f4f6f9;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #0056b3;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        /* Khung câu hỏi */
+        .question-card {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .question-title {
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 12px;
+            color: #111;
+        }
+
+        .question-title span {
+            color: #0056b3;
+            font-size: 1.15em;
+        }
+
+        /* Nhóm đáp án */
+        .options-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .options-group {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 10px 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 5px;
+            background-color: #fafafa;
+            transition: all 0.2s;
+        }
+
+        .option-label:hover {
+            background-color: #eef5fc;
+            border-color: #b3d7ff;
+        }
+
+        .option-label input {
+            margin-right: 10px;
+            transform: scale(1.1);
+        }
+
+        /* Nút chức năng */
+        .action-area {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .btn {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            font-size: 1.2em;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,123,255,0.2);
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        /* Bảng kết quả tổng quát */
+        #result-summary {
+            display: none;
+            text-align: center;
+            font-size: 1.4em;
+            font-weight: bold;
+            margin: 20px 0;
+            padding: 20px;
+            background-color: #e2f0d9;
+            border: 2px solid #a9d18e;
+            border-radius: 8px;
+            color: #385723;
+        }
+
+        /* Khung phản hồi & Giải thích */
+        .feedback {
+            font-weight: bold;
+            margin-top: 8px;
+            font-size: 0.95em;
+        }
+        .correct-text { color: #28a745; }
+        .wrong-text { color: #dc3545; }
+
+        .explanation-box {
+            display: none;
+            background-color: #ffffe0;
+            padding: 10px 15px;
+            border-left: 4px solid #ffcc00;
+            margin-top: 10px;
+            border-radius: 0 5px 5px 0;
+            font-size: 0.95em;
+        }
+
+        /* Tô màu đáp án đúng giống thiết kế ảnh cũ */
+        .correct-answer-highlight {
+            background-color: #00ffff !important;
+            font-weight: bold;
+            border-color: #00cccc !important;
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>KHIỂM TRA TỪ VỰNG TIẾNG ANH</h1>
+    <div class="subtitle">Hãy chọn nghĩa Tiếng Việt chính xác nhất cho từng từ dưới đây</div>
+
+    <form id="quiz-form">
+
+        <!-- Câu 1 -->
+        <div class="question-card" id="q1-card">
+            <div class="question-title">Câu 1: Từ <span>"Tan"</span> có nghĩa là gì?</div>
+            <div class="options-group">
+                <label class="option-label" id="lbl-q1-A"><input type="radio" name="q1" value="A"> A. Màu trắng sứ</label>
+                <label class="option-label" id="lbl-q1-B"><input type="radio" name="q1" value="B"> B. Rám nắng, màu nâu sạm</label>
+                <label class="option-label" id="lbl-q1-C"><input type="radio" name="q1" value="C"> C. Bị bỏng da</label>
+                <label class="option-label" id="lbl-q1-D"><input type="radio" name="q1" value="D"> D. Tán gẫu</label>
+            </div>
+            <div class="feedback" id="feedback-q1"></div>
+            <div class="explanation-box" id="explain-q1">Nghĩa là: Làn da rám nắng / màu nâu sạm vì ánh nắng.</div>
+        </div>
+
+        <!-- Câu 2 -->
+        <div class="question-card" id="q2-card">
+            <div class="question-title">Câu 2: Từ <span>"Enjoyable"</span> có nghĩa là gì?</div>
+            <div class="options-group">
+                <label class="option-label" id="lbl-q2-A"><input type="radio" name="q2" value="A"> A. Thú vị, thích thú</label>
+                <label class="option-label" id="lbl-q2-B"><input type="radio" name="q2" value="B"> B. Nhàm chán</label>
+                <label class="option-label" id="lbl-q2-C"><input type="radio" name="q2" value="C"> C. Khó chịu</label>
+                <label class="option-label" id="lbl-q2-D"><input type="radio" name="q2" value="D"> D. Bắt buộc</label>
+            </div>
+            <div class="feedback" id="feedback-q2"></div>
+            <div class="explanation-box" id="explain-q2">Nghĩa là: Thú vị, đem lại cảm giác vui vẻ, thích thú.</div>
+        </div>
+
+        <!-- Câu 3 -->
+        <div class="question-card" id="q3-card">
+            <div class="question-title">Câu 3: Từ <span>"Uncle"</span> có nghĩa là gì?</div>
+            <div class="options-group">
+                <label class="option-label" id="lbl-q3-A"><input type="radio" name="q3" value="A"> A. Cậu, chú, bác trai</label>
+                <label class="option-label" id="lbl-q3-B"><input type="radio" name="q3" value="B"> B. Dì, cô, bác gái</label>
+                <label class="option-label" id="lbl-q3-C"><input type="radio" name="q3" value="C"> C. Anh em họ</label>
+                <label class="option-label" id="lbl-q3-D"><input type="radio" name="q3" value="D"> D. Ông nội</label>
+            </div>
+            <div class="feedback" id="feedback-q3"></div>
+            <div class="explanation-box" id="explain-q3">Nghĩa là: Chú, bác trai, cậu, dượng.</div>
+        </div>
+
+        <!-- Câu 4 -->
+        <div class="question-card" id="q4-card">
+            <div class="question-title">Câu 4: Từ <span>"Harvest time"</span> có nghĩa là gì?</div>
+            <div class="options-group">
+                <label class="option-label" id="lbl-q4-A"><input type="radio" name="q4" value="A"> A. Mùa gieo mạ</label>
+                <label class="option-label" id="lbl-q4-B"><input type="radio" name="q4" value="B"> B. Mùa gặt, mùa thu hoạch</label>
+                <label class="option-label" id="lbl-q4-C"><input type="radio" name="q4" value="C"> C. Lễ hội mùa xuân</label>
+                <label class="option-label" id="lbl-q4-D"><input type="radio" name="q4" value="D"> D. Thời gian nghỉ ngơi</label>
+            </div>
+            <div class="feedback" id="feedback-q4"></div>
+            <div class="explanation-box" id="explain-q4">Nghĩa là: Mùa gặt, thời gian thu hoạch nông sản.</div>
+        </div>
+
+        <!-- Câu 5 -->
+        <div class="question-card" id="q5-card">
+            <div class="question-title">Câu 5: Từ <span>"Combine harvester"</span> có nghĩa là gì?</div>
+            <div class="options-group">
+                <label class="option-label" id="lbl-q5-A"><input type="radio" name="q5" value="A"> A. Máy cày đất</label>
+                <label class="option-label" id="lbl-q5-B"><input type="radio" name="q5" value="B"> B. Máy gặt đập liên hợp</label>
+                <label class="option-label" id="lbl-q5-C"><input type="radio" name="q5" value="C"> C. Xe kéo nông nghiệp</label>
+                <label class="option-label" id="lbl-q5-D"><input type="radio" name="q5" value="D"> D. Máy xay lúa</label>
+            </div>
+            <div class="feedback" id="feedback-q5"></div>
+            <div class="explanation-box" id="explain-q5">Nghĩa là: Máy gặt đập liên hợp (vừa gặt vừa tuốt lúa).</div>
+        </div>
+
+        <!-- Câu 6 -->
+        <div class="question-card" id="q6-card">
+            <div class="question-title">Câu 6: Từ <span>"Load"</span> (động từ) có nghĩa là gì?</div>
+            <div class="options-group">
+                <label class="option-label" id="lbl-q6-A"><input type="radio" name="q6" value="A"> A. Chất lên, chở, chất hàng</label>
+                <label class="option-label" id="lbl-q6-B"><input type="radio" name="q6" value="B"> B. Dỡ hàng xuống</label>
+                <label class="option-label" id="lbl-q6-C"><input type="radio" name="q6" value="C"> C. Đóng gói thùng</label>
+                <label class="option-label" id="lbl-q6-D"><input type="radio" name="q6" value="D"> D. Vận chuyển đi xa</label>
+            </div>
+            <div class="feedback" id="feedback-q6"></div>
+            <div class="explanation-box" id="explain-q6">Nghĩa là: Chất hàng lên xe, tàu, hoặc máy bay.</div>
+        </div>
+
+        <!-- Câu 7 -->
+        <div class="question-card" id="q7-card">
+            <div class="question-title">Câu 7: Từ <span>"Truck"</span> có nghĩa là gì?</div>
+            <div class="options-group">
+                <label class="option-label" id="lbl-q7-A"><input type="radio" name="q7" value="A"> A. Xe đạp</label>
+                <label class="option-label" id="lbl-q7-B"><input type="radio" name="q7" value="B"> B. Xe máy</label>
+                <label class="option-label" id="lbl-q7-C"><input type="radio" name="q7" value="C"> C. Xe tải</label>
+                <label class="option-label" id="lbl-q7-D"><input type="radio" name="q7" value="D"> D. Xe buýt</label>
+            </div>
+            <div class="feedback" id="feedback-q7"></div>
+            <div class="explanation-box" id="explain-q7">Nghĩa là: Xe tải chuyên chở hàng hóa.</div>
+        </div>
+
+        <!-- Câu 8 -->
+        <div class="question-card" id="q8-card">
+            <div class="question-title">Câu 8: Từ <span>"Unload"</span> có nghĩa là gì?</div>
+            <div class="options-group">
+                <label class="option-label" id="lbl-q8-A"><input type="radio" name="q8" value="A"> A. Tiếp tục chất hàng lên</label>
+                <label class="option-label" id="lbl-q8-B"><input type="radio" name="q8" value="B"> B. Dỡ hàng xuống, xuống hàng</label>
+                <label class="option-label" id="lbl-q8-C"><input type="radio" name="q8" value="C"> C. Cân trọng lượng hàng</label>
+                <label class="option-label" id="lbl-q8-D"><input type="radio" name="q8" value="D"> D. Ký nhận hàng hóa</label>
+            </div>
+            <div class="feedback" id="feedback-q8"></div>
+            <div class="explanation-box" id="explain-q8">Nghĩa là: Dỡ hàng hóa từ trên xe hoặc phương tiện xuống.</div>
+        </div>
+
+        <!-- Câu 9 -->
+        <div class="question-card" id="q9-card">
+            <div class="question-title">Câu 9: Từ <span>"Dry"</span> (động từ) có nghĩa là gì?</div>
+            <div class="options-group">
+                <label class="option-label" id="lbl-q9-A"><input type="radio" name="q9" value="A"> A. Ngâm nước</label>
+                <label class="option-label" id="lbl-q9-B"><input type="radio" name="q9" value="B"> B. Phơi khô, làm khô</label>
+                <label class="option-label" id="lbl-q9-C"><input type="radio" name="q9" value="C"> C. Thu hoạch lúa</label>
+                <label class="option-label" id="lbl-q9-D"><input type="radio" name="q9" value="D"> D. Tưới nước</label>
+            </div>
+            <div class="feedback" id="feedback-q9"></div>
+            <div class="explanation-box" id="explain-q9">Nghĩa là: Phơi khô (lúa, thóc, quần áo), sấy khô.</div>
+        </div>
+
+        <!-- Câu 10 -->
+        <div class="question-card" id="q10-card">
+            <div class="question-title">Câu 10: Cụm từ <span>"Herd the buffaloes and cows"</span> nghĩa là gì?</div>
+            <div class="options-group">
+                <label class="option-label" id="lbl-q10-A"><input type="radio" name="q10" value="A"> A. Chăn trâu và bò</label>
+                <label class="option-label" id="lbl-q10-B"><input type="radio" name="q10" value="B"> B. Cho trâu bò ăn cỏ trong chuồng</label>
+                <label class="option-label" id="lbl-q10-C"><input type="radio" name="q10" value="C"> C. Cày ruộng bằng trâu bò</label>
+                <label class="option-label" id="lbl-q10-D"><input type="radio" name="q10" value="D"> D. Mua bán gia súc</label>
+            </div>
+            <div class="feedback" id="feedback-q10"></div>
+            <div class="explanation-box" id="explain-q10">Nghĩa là: Chăn dắt trâu và bò trên đồng.</div>
+        </div>
+
+        <!-- Câu 11 -->
+        <div class="question-card" id="q11-card">
+            <div class="question-title">Câu 11: Cụm từ <span>"Paddy fields"</span> nghĩa là gì?</div>
+            <div class="options-group">
+                <label class="option-label" id="lbl-q11-A"><input type="radio" name="q11" value="A"> A. Cánh đồng hoa</label>
+                <label class="option-label" id="lbl-q11-B"><input type="radio" name="q11" value="B"> B. Những đồng lúa, ruộng lúa</label>
+                <label class="option-label" id="lbl-q11-C"><input type="radio" name="q11" value="C"> C. Sân chơi cỏ nhân tạo</label>
+                <label class="option-label" id="lbl-q11-D"><input type="radio" name="q11" value="D"> D. Khu vườn trồng cây ăn quả</label>
+            </div>
+            <div class="feedback" id="feedback-q11"></div>
+            <div class="explanation-box" id="explain-q11">Nghĩa là: Ruộng lúa, cánh đồng lúa chín/xanh.</div>
+        </div>
+
+        <!-- Câu 12 -->
+        <div class="question-card" id="q12-card">
+            <div class="question-title">Câu 12: Cụm từ <span>"Fly kites"</span> nghĩa là gì?</div>
+            <div class="options-group">
+                <label class="option-label" id="lbl-q12-A"><input type="radio" name="q12" value="A"> A. Chơi máy bay mô hình</label>
+                <label class="option-label" id="lbl-q12-B"><input type="radio" name="q12" value="B"> B. Đi ngắm chim bay</label>
+                <label class="option-label" id="lbl-q12-C"><input type="radio" name="q12" value="C"> C. Thả diều</label>
+                <label class="option-label" id="lbl-q12-D"><input type="radio" name="q12" value="D"> D. Nhảy lò cò</label>
+            </div>
+            <div class="feedback" id="feedback-q12"></div>
+            <div class="explanation-box" id="explain-q12">Nghĩa là: Trò chơi thả diều đón gió.</div>
+        </div>
+
+        <!-- Câu 13 -->
+        <div class="question-card" id="q13-card">
+            <div class="question-title">Câu 13: Cụm từ <span>"Traditional games"</span> nghĩa là gì?</div>
+            <div class="options-group">
+                <label class="option-label" id="lbl-q13-A"><input type="radio" name="q13" value="A"> A. Các trò chơi điện tử</label>
+                <label class="option-label" id="lbl-q13-B"><input type="radio" name="q13" value="B"> B. Các trò chơi dân gian, truyền thống</label>
+                <label class="option-label" id="lbl-q13-C"><input type="radio" name="q13" value="C"> C. Các môn thể thao hiện đại</label>
+                <label class="option-label" id="lbl-q13-D"><input type="radio" name="q13" value="D"> D. Bài tập nhóm</label>
+            </div>
+            <div class="feedback" id="feedback-q13"></div>
+            <div class="explanation-box" id="explain-q13">Nghĩa là: Các trò chơi truyền thống/dân gian (như ô ăn quan, kéo co...).</div>
+        </div>
+
+        <!-- Câu 14 -->
+        <div class="question-card" id="q14-card">
+            <div class="question-title">Câu 14: Trạng từ <span>"Slowly"</span> nghĩa là gì?</div>
+            <div class="options-group">
+                <label class="option-label" id="lbl-q14-A"><input type="radio" name="q14" value="A"> A. Một cách nhanh chóng</label>
+                <label class="option-label" id="lbl-q14-B"><input type="radio" name="q14" value="B"> B. Một cách chậm rãi, thong thả</label>
+                <label class="option-label" id="lbl-q14-C"><input type="radio" name="q14" value="C"> C. Một cách bất ngờ</label>
+                <label class="option-label" id="lbl-q14-D"><input type="radio" name="q14" value="D"> D. Một cách ồn ào</label>
+            </div>
+            <div class="feedback" id="feedback-q14"></div>
+            <div class="explanation-box" id="explain-q14">Nghĩa là: Chậm rãi, từ tốn.</div>
+        </div>
+
+        <!-- Câu 15 -->
+        <div class="question-card" id="q15-card">
+            <div class="question-title">Câu 15: Từ <span>"Seem"</span> có nghĩa là gì?</div>
+            <div class="options-group">
+                <label class="option-label" id="lbl-q15-A"><input type="radio" name="q15" value="A"> A. Có vẻ như, dường như</label>
+                <label class="option-label" id="lbl-q15-B"><input type="radio" name="q15" value="B"> B. Khẳng định chắc chắn</label>
+                <label class="option-label" id="lbl-q15-C"><input type="radio" name="q15" value="C"> C. Nhìn thấy rõ ràng</label>
+                <label class="option-label" id="lbl-q15-D"><input type="radio" name="q15" value="D"> D. Biến mất</label>
+            </div>
+            <div class="feedback" id="feedback-q15"></div>
+            <div class="explanation-box" id="explain-q15">Nghĩa là: Dường như, có vẻ như (chỉ cảm giác, nhận định).</div>
+        </div>
+
+        <!-- Câu 16 -->
+        <div class="question-card" id="q16-card">
+            <div class="question-title">Câu 16: Cụm từ <span>"Pick fruit"</span> nghĩa là gì?</div>
+            <div class="options-group">
+                <label class="option-label" id="lbl-q16-A"><input type="radio" name="q16" value="A"> A. Trồng cây ăn quả</label>
+                <label class="option-label" id="lbl-q16-B"><input type="radio" name="q16" value="B"> B. Tưới nước cho cây</label>
+                <label class="option-label" id="lbl-q16-C"><input type="radio" name="q16" value="C"> C. Hái quả, hái trái cây</label>
+                <label class="option-label" id="lbl-q16-D"><input type="radio" name="q16" value="D"> D. Ép nước trái cây</label>
+            </div>
+            <div class="feedback" id="feedback-q16"></div>
+            <div class="explanation-box" id="explain-q16">Nghĩa là: Hái quả/trái cây từ trên cây xuống.</div>
+        </div>
+
+        <!-- Câu 17 -->
+        <div class="question-card" id="q17-card">
+            <div class="question-title">Câu 17: Từ <span>"Poultry"</span> có nghĩa là gì?</div>
+            <div class="options-group">
+                <label class="option-label" id="lbl-q17-A"><input type="radio" name="q17" value="A"> A. Gia súc (trâu, bò...)</label>
+                <label class="option-label" id="lbl-q17-B"><input type="radio" name="q17" value="B"> B. Thú cưng trong nhà</label>
+                <label class="option-label" id="lbl-q17-C"><input type="radio" name="q17" value="C"> C. Gia cầm (gà, vịt, ngan...)</label>
+                <label class="option-label" id="lbl-q17-D"><input type="radio" name="q17" value="D"> D. Động vật hoang dã</label>
+            </div>
+            <div class="feedback" id="feedback-q17"></div>
+            <div class="explanation-box" id="explain-q17">Nghĩa là: Gia cầm (các loài chim/vịt/gà được nuôi để lấy thịt hoặc trứng).</div>
+        </div>
+
+        <!-- Câu 18 -->
+        <div class="question-card" id="q18-card">
+            <div class="question-title">Câu 18: Từ <span>"Surround"</span> có nghĩa là gì?</div>
+            <div class="options-group">
+                <label class="option-label" id="lbl-q18-A"><input type="radio" name="q18" value="A"> A. Bao quanh, vây quanh</label>
+                <label class="option-label" id="lbl-q18-B"><input type="radio" name="q18" value="B"> B. Chia rẽ, tách biệt</label>
+                <label class="option-label" id="lbl-q18-C"><input type="radio" name="q18" value="C"> C. Phá hủy hoàn toàn</label>
+                <label class="option-label" id="lbl-q18-D"><input type="radio" name="q18" value="D"> D. Vượt qua phía trước</label>
+            </div>
+            <div class="feedback" id="feedback-q18"></div>
+            <div class="explanation-box" id="explain-q18">Nghĩa là: Bao quanh, bao bọc xung quanh cái gì đó.</div>
+        </div>
+
+        <!-- Câu 19 -->
+        <div class="question-card" id="q19-card">
+            <div class="question-title">Câu 19: Từ <span>"React"</span> có nghĩa là gì?</div>
+            <div class="options-group">
+                <label class="option-label" id="lbl-q19-A"><input type="radio" name="q19" value="A"> A. Bỏ qua, không quan tâm</label>
+                <label class="option-label" id="lbl-q19-B"><input type="radio" name="q19" value="B"> B. Phản ứng lại, tác động trở lại</label>
+                <label class="option-label" id="lbl-q19-C"><input type="radio" name="q19" value="C"> C. Bắt chước theo</label>
+                <label class="option-label" id="lbl-q19-D"><input type="radio" name="q19" value="D"> D. Trốn tránh</label>
+            </div>
+            <div class="feedback" id="feedback-q19"></div>
+            <div class="explanation-box" id="explain-q19">Nghĩa là: Phản ứng lại hành động, lời nói hoặc tình huống nào đó.</div>
+        </div>
+
+        <!-- Câu 20 -->
+        <div class="question-card" id="q20-card">
+            <div class="question-title">Câu 20: Trạng từ <span>"Heavily"</span> thường đi với mưa (rain heavily) có nghĩa là gì?</div>
+            <div class="options-group">
+                <label class="option-label" id="lbl-q20-A"><input type="radio" name="q20" value="A"> A. Mưa nhỏ, lất phất</label>
+                <label class="option-label" id="lbl-q20-B"><input type="radio" name="q20" value="B"> B. Mưa nặng hạt, mưa to/dữ dội</label>
+                <label class="option-label" id="lbl-q20-C"><input type="radio" name="q20" value="C"> C. Không có mưa</label>
+                <label class="option-label" id="lbl-q20-D"><input type="radio" name="q20" value="D"> D. Mưa bóng mây</label>
+            </div>
+            <div class="feedback" id="feedback-q20"></div>
+            <div class="explanation-box" id="explain-q20">Nghĩa là: Trầm trọng, nặng nề, dữ dội (khi nói về mưa thì tức là mưa rất to).</div>
+        </div>
+
+        <!-- Câu 21 -->
+        <div class="question-card" id="q21-card">
+            <div class="question-title">Câu 21: Trạng từ <span>"Soundly"</span> khi đi với ngủ (sleep soundly) có nghĩa là gì?</div>
+            <div class="options-group">
+                <label class="option-label" id="lbl-q21-A"><input type="radio" name="q21" value="A"> A. Ngủ không sâu giấc, hay giật mình</label>
+                <label class="option-label" id="lbl-q21-B"><input type="radio" name="q21" value="B"> B. Ngủ ngon giấc, ngủ say</label>
+                <label class="option-label" id="lbl-q21-C"><input type="radio" name="q21" value="C"> C. Vừa ngủ vừa mơ</label>
+                <label class="option-label" id="lbl-q21-D"><input type="radio" name="q21" value="D"> D. Mất ngủ</label>
+            </div>
+            <div class="feedback" id="feedback-q21"></div>
+            <div class="explanation-box" id="explain-q21">Nghĩa là: Một cách ngon giấc, trọn vẹn và sâu giấc (thường đi với động từ sleep).</div>
+        </div>
+
+        <!-- Câu 22 -->
+        <div class="question-card" id="q22-card">
+            <div class="question-title">Câu 22: Trạng từ <span>"Frequently"</span> có nghĩa là gì?</div>
+            <div class="options-group">
+                <label class="option-label" id="lbl-q22-A"><input type="radio" name="q22" value="A"> A. Thường xuyên, lặp lại nhiều lần</label>
+                <label class="option-label" id="lbl-q22-B"><input type="radio" name="q22" value="B"> B. Hiếm khi, ít khi</label>
+                <label class="option-label" id="lbl-q22-C"><input type="radio" name="q22" value="C"> C. Không bao giờ</label>
+                <label class="option-label" id="lbl-q22-D"><input type="radio" name="q22" value="D"> D. Chỉ xảy ra một lần</label>
+            </div>
+            <div class="feedback" id="feedback-q22"></div>
+            <div class="explanation-box" id="explain-q22">Nghĩa là: Thường xuyên, tần suất xảy ra rất dày đặc.</div>
+        </div>
+
+        <!-- Vùng hiển thị điểm số -->
+        <div id="result-summary"></div>
+
+        <!-- Nút Nộp Bài -->
+        <div class="action-area">
+            <button type="button" class="btn" onclick="checkAnswers()">Nộp bài & Chấm điểm</button>
+        </div>
+    </form>
+
+    <script>
+        function checkAnswers() {
+            // Danh sách đáp án chính xác cho 22 câu
+            const correctAnswers = {
+                q1: 'B', q2: 'A', q3: 'A', q4: 'B', q5: 'B',
+                q6: 'A', q7: 'C', q8: 'B', q9: 'B', q10: 'A',
+                q11: 'B', q12: 'C', q13: 'B', q14: 'B', q15: 'A',
+                q16: 'C', q17: 'C', q18: 'A', q19: 'B', q20: 'B',
+                q21: 'B', q22: 'A'
+            };
+
+            let score = 0;
+            const totalQuestions = Object.keys(correctAnswers).length;
+
+            // Xóa các màu highlight cũ (nếu có làm lại bài)
+            const allLabels = document.querySelectorAll('.option-label');
+            allLabels.forEach(lbl => lbl.classList.remove('correct-answer-highlight'));
+
+            // Duyệt qua từng câu hỏi để kiểm tra kết quả
+            for (let q in correctAnswers) {
+                const checkedOption = document.querySelector(`input[name="${q}"]:checked`);
+                const feedbackDiv = document.getElementById(`feedback-${q}`);
+                const explainDiv = document.getElementById(`explain-${q}`);
+                const correctLetter = correctAnswers[q];
+                
+                // Hiển thị hộp giải thích chi tiết
+                explainDiv.style.display = 'block';
+                
+                // Tô màu xanh cyan đáp án đúng chuẩn của câu đó
+                const correctLabel = document.getElementById(`lbl-${q}-${correctLetter}`);
+                if (correctLabel) {
+                    correctLabel.classList.add('correct-answer-highlight');
+                }
+
+                // Kiểm tra xem học sinh đã chọn câu trả lời chưa
+                if (checkedOption) {
+                    const studentAnswer = checkedOption.value;
+                    if (studentAnswer === correctLetter) {
+                        score++;
+                        feedbackDiv.innerHTML = '<span class="correct-text">✓ Chính xác!</span>';
+                    } else {
+                        feedbackDiv.innerHTML = `<span class="wrong-text">✗ Sai (Bạn chọn ${studentAnswer})</span>`;
+                    }
+                } else {
+                    feedbackDiv.innerHTML = '<span class="wrong-text">⚠ Chưa chọn đáp án!</span>';
+                }
+            }
+
+            // Hiển thị phần tổng điểm trên màn hình
+            const summaryDiv = document.getElementById('result-summary');
+            summaryDiv.style.display = 'block';
+            summaryDiv.innerHTML = `Chúc mừng bạn đã hoàn thành bài thi!<br>Kết quả: ${score} / ${totalQuestions} câu chính xác.`;
+            
+            // Tự động cuộn xuống phần kết quả tổng quan
+            summaryDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
